@@ -29,7 +29,11 @@
     porsche: { title: "Porsche warranty information", url: "https://www.porsche.com/usa/accessoriesandservices/porscheservice/vehicleinformation/warranty/" },
     tesla: { title: "Tesla vehicle warranty", url: "https://www.tesla.com/support/vehicle-warranty" },
     polestar: { title: "Polestar warranty", url: "https://www.polestar.com/us/manual/polestar-2/2025/article/2a715148681ea79bc0a801510da10aa5/" },
-    rivian: { title: "Rivian new vehicle limited warranty", url: "https://rivian.com/support/article/what-is-the-new-vehicle-limited-warranty" },
+    rivian: { title: "Rivian U.S. warranty guide, coverage table", url: "https://assets.ctfassets.net/2md5qhoeajym/3jyOsY7odpa35j9Yzb0KXK/edc6d556b122b351117b409a9bb8cf8a/r1t_r1s-new-vehicle-limited-warranty-guide-us-en-us-20260813.pdf#page=14" },
+    vwElectric: { title: "Volkswagen U.S. warranty quick reference", url: "https://vwcup-files.track360.com/self-admin/Warranty-QuickReferencesheet_1637688021.pdf#page=1" },
+    ram2026: { title: "Mopar 2026 Ram Powertrain Care terms", url: "https://www.mopar.com/ramtrucks/en-us/my-vehicle/powertrain-warranty-extension.html" },
+    gmElectric: { title: "Chevrolet U.S. electric propulsion coverage", url: "https://www.chevrolet.com/important-information" },
+    mitsubishiTurbo: { title: "Mitsubishi 2012 turbo warranty booklet", url: "https://www.mitsubishicars.com/content/dam/mitsubishi-motors-us/images/siteimages/pdf/what-drives-us/warranty/2012-Mitsubishi-Warranty-Turbos%20.pdf#page=8" },
     lucid: { title: "Lucid new vehicle limited warranty", url: "https://lucidmotors.com/legal/vehicle-warranty" },
     vinfast: { title: "VinFast vehicle warranty", url: "https://vinfastauto.us/ownership/warranty" },
     ineos: { title: "INEOS Grenadier new vehicle warranty", url: "https://ineosgrenadier.com/en/us/vehicle-warranty" },
@@ -62,6 +66,8 @@
     rule("ford-2012-plus", ["FORD"], 2012, CURRENT_MODEL_YEAR, coverage(36, 36000), coverage(60, 60000), "ford", { note: "Diesel engine coverage can extend to 5 years/100,000 miles." }),
     rule("lincoln-2012-plus", ["LINCOLN"], 2012, CURRENT_MODEL_YEAR, coverage(48, 50000), coverage(72, 70000), "ford"),
 
+    rule("chevy-bolt-ev-2017-2023", ["CHEVROLET"], 2017, 2023, coverage(36, 36000), null, "gmElectric", { models: ["BOLT EV", "BOLT"], evBattery: coverage(96, 100000), verifiedOn: "2026-12-18", note: "The EV term applies to specified electric propulsion components, not to the full vehicle." }),
+    rule("chevy-bolt-euv-2022-2023", ["CHEVROLET"], 2022, 2023, coverage(36, 36000), null, "gmElectric", { models: ["BOLT EUV"], evBattery: coverage(96, 100000), verifiedOn: "2026-12-18", note: "The EV term applies to specified electric propulsion components, not to the full vehicle." }),
     rule("chevy-gmc-2012-2015", ["CHEVROLET", "GMC"], 2012, 2015, coverage(36, 36000), coverage(60, 100000), "gm"),
     rule("chevy-gmc-2016-plus", ["CHEVROLET", "GMC"], 2016, CURRENT_MODEL_YEAR, coverage(36, 36000), coverage(60, 60000), "gm", { note: "Eligible light-duty diesel engines may carry longer engine coverage." }),
     rule("buick-2012-2015", ["BUICK"], 2012, 2015, coverage(48, 50000), coverage(60, 100000), "gm"),
@@ -71,6 +77,7 @@
     rule("cadillac-2016-plus", ["CADILLAC"], 2016, CURRENT_MODEL_YEAR, coverage(48, 50000), coverage(72, 70000), "gm"),
 
     rule("stellantis-2012-2015", ["CHRYSLER", "DODGE", "JEEP", "RAM"], 2012, 2015, coverage(36, 36000), coverage(60, 100000), "mopar"),
+    rule("ram-extension-2026", ["RAM"], 2026, 2026, coverage(36, 36000), null, "ram2026", { models: ["1500", "2500", "3500", "4500", "5500", "PROMASTER", "PROMASTER 1500", "PROMASTER 2500", "PROMASTER 3500"], powertrainText: "10 years / 100,000 miles if eligible", note: "This extension is for qualifying first retail owners. Fully electric vehicles and fleet purchases are excluded." }),
     rule("stellantis-2016-plus", ["CHRYSLER", "DODGE", "JEEP", "RAM"], 2016, CURRENT_MODEL_YEAR, coverage(36, 36000), coverage(60, 60000), "mopar", { note: "Certain diesel engines have separate longer coverage." }),
     rule("fiat-2012-plus", ["FIAT"], 2012, CURRENT_MODEL_YEAR, coverage(48, 50000), coverage(48, 50000), "mopar"),
     rule("alfa-2017-plus", ["ALFA ROMEO"], 2017, CURRENT_MODEL_YEAR, coverage(48, 50000), coverage(48, 50000), "mopar"),
@@ -78,6 +85,9 @@
     rule("hyundai-2012-plus", ["HYUNDAI"], 2012, CURRENT_MODEL_YEAR, coverage(60, 60000), coverage(120, 100000), "hyundai", { note: "The 10-year/100,000-mile powertrain warranty is subject to original-owner and usage terms." }),
     rule("kia-2012-plus", ["KIA"], 2012, CURRENT_MODEL_YEAR, coverage(60, 60000), coverage(120, 100000), "kia", { note: "The 10-year/100,000-mile powertrain warranty is subject to original-owner and usage terms." }),
     rule("genesis-2017-plus", ["GENESIS"], 2017, CURRENT_MODEL_YEAR, coverage(60, 60000), coverage(120, 100000), "genesis", { note: "The 10-year/100,000-mile powertrain warranty is subject to original-owner and usage terms." }),
+    rule("mitsubishi-2012-lancer-turbo", ["MITSUBISHI"], 2012, 2012, coverage(36, 36000), coverage(60, 60000), "mitsubishiTurbo", { models: ["LANCER EVOLUTION", "LANCER EVO", "LANCER RALLIART"], verifiedOn: "2026-12-18", note: "The 2012 U.S. turbo warranty booklet applies, rather than Mitsubishi’s general terms." }),
+    rule("mitsubishi-2012-lancer-turbo-trim", ["MITSUBISHI"], 2012, 2012, coverage(36, 36000), coverage(60, 60000), "mitsubishiTurbo", { models: ["LANCER", "LANCER SPORTBACK"], trimPatterns: ["EVOLUTION", "RALLIART"], verifiedOn: "2026-12-18" }),
+    rule("mitsubishi-2012-lancer-unspecified", ["MITSUBISHI"], 2012, 2012, null, null, "mitsubishiTurbo", { models: ["LANCER", "LANCER SPORTBACK"], trimTest: (trim) => !trim, basicText: "Trim required", powertrainText: "Trim required", note: "Confirm whether this Lancer is a turbo model before quoting the original terms." }),
     rule("mitsubishi-2012-plus", ["MITSUBISHI"], 2012, CURRENT_MODEL_YEAR, coverage(60, 60000), coverage(120, 100000), "mitsubishi", { note: "The 10-year/100,000-mile powertrain warranty is subject to original-owner and usage terms." }),
 
     rule("nissan-2012-plus", ["NISSAN"], 2012, CURRENT_MODEL_YEAR, coverage(36, 36000), coverage(60, 60000), "nissan"),
@@ -85,6 +95,7 @@
     rule("mazda-2012-plus", ["MAZDA"], 2012, CURRENT_MODEL_YEAR, coverage(36, 36000), coverage(60, 60000), "mazda"),
     rule("subaru-2012-plus", ["SUBARU"], 2012, CURRENT_MODEL_YEAR, coverage(36, 36000), coverage(60, 60000), "subaru"),
 
+    rule("vw-e-golf-2015-2020", ["VOLKSWAGEN"], 2015, 2020, coverage(36, 36000), coverage(60, 60000), "vwElectric", { models: ["E-GOLF", "EGOLF"], verifiedOn: "2026-12-18", evBattery: coverage(96, 100000), note: "The e-Golf was excluded from the 6-year / 72,000-mile program. Separate high-voltage battery coverage: 8 years / 100,000 miles." }),
     rule("vw-2012-2017", ["VOLKSWAGEN"], 2012, 2017, coverage(36, 36000), coverage(60, 60000), "vw"),
     rule("vw-2018-2019", ["VOLKSWAGEN"], 2018, 2019, coverage(72, 72000), coverage(72, 72000), "vw"),
     rule("vw-2020-plus", ["VOLKSWAGEN"], 2020, CURRENT_MODEL_YEAR, coverage(48, 50000), coverage(48, 50000), "vw"),
@@ -98,15 +109,17 @@
     rule("jaguar-2016-plus", ["JAGUAR"], 2016, CURRENT_MODEL_YEAR, coverage(60, 60000), coverage(60, 60000), "jlr"),
     rule("porsche-2012-plus", ["PORSCHE"], 2012, CURRENT_MODEL_YEAR, coverage(48, 50000), coverage(48, 50000), "porsche"),
 
+    rule("tesla-model3y-premium-2026-2027", ["TESLA"], 2026, 2027, coverage(48, 50000), null, "tesla", { models: ["MODEL 3", "MODEL Y", "MODEL Y L"], trimPatterns: ["PREMIUM"], evBattery: coverage(96, 120000), verifiedOn: "2026-12-18" }),
     rule("tesla-model3y-long-range-performance", ["TESLA"], 2017, CURRENT_MODEL_YEAR, coverage(48, 50000), null, "tesla", { models: ["MODEL 3", "MODEL Y"], trimPatterns: ["LONG RANGE", "PERFORMANCE"], evBattery: coverage(96, 120000) }),
-    rule("tesla-model3y-standard", ["TESLA"], 2017, CURRENT_MODEL_YEAR, coverage(48, 50000), null, "tesla", { models: ["MODEL 3", "MODEL Y"], trimPatterns: ["REAR WHEEL DRIVE", "RWD", "STANDARD RANGE"], evBattery: coverage(96, 100000) }),
+    rule("tesla-model3y-standard", ["TESLA"], 2017, CURRENT_MODEL_YEAR, coverage(48, 50000), null, "tesla", { models: ["MODEL 3", "MODEL Y"], trimTest: (trim, year) => /\bSTANDARD\b/.test(trim) || (year <= 2023 && /\b(REAR WHEEL DRIVE|RWD)\b/.test(trim)), evBattery: coverage(96, 100000) }),
     rule("tesla-model3y-configuration-required", ["TESLA"], 2017, CURRENT_MODEL_YEAR, coverage(48, 50000), null, "tesla", { models: ["MODEL 3", "MODEL Y"], powertrainText: "Configuration verification required", note: "Battery/drive-unit coverage is 8 years; the mileage limit varies by configuration. Confirm the exact trim when the VIN decoder does not provide it." }),
     rule("tesla-modelsx-2020-plus", ["TESLA"], 2020, CURRENT_MODEL_YEAR, coverage(48, 50000), null, "tesla", { models: ["MODEL S", "MODEL X"], evBattery: coverage(96, 150000) }),
     rule("tesla-modelsx-2012-2019", ["TESLA"], 2012, 2019, coverage(48, 50000), null, "tesla", { models: ["MODEL S", "MODEL X"], powertrainText: "Battery configuration verification required", note: "Early Model S/X battery warranties varied by model year and battery configuration; the app will not substitute today's 150,000-mile term." }),
     rule("polestar-2", ["POLESTAR"], 2021, CURRENT_MODEL_YEAR, coverage(48, 50000), null, "polestar", { evBattery: coverage(96, 100000) }),
-    rule("rivian-r1-2022-2024", ["RIVIAN"], 2022, 2024, coverage(60, 60000), null, "rivian", { models: ["R1T", "R1S"], powertrainText: "Battery/drive configuration verification required", note: "Battery and drive-system mileage depends on the original battery-pack configuration." }),
-    rule("rivian-r1-quad-2025-plus", ["RIVIAN"], 2025, CURRENT_MODEL_YEAR, coverage(60, 60000), null, "rivian", { models: ["R1T", "R1S"], trimPatterns: ["QUAD"], powertrainText: "Battery/drive configuration verification required", note: "Quad-Motor comprehensive coverage shown; battery and drive-system mileage depends on configuration." }),
-    rule("rivian-r1-other-2025-plus", ["RIVIAN"], 2025, CURRENT_MODEL_YEAR, coverage(48, 50000), null, "rivian", { models: ["R1T", "R1S"], powertrainText: "Battery/drive configuration verification required", note: "Non-Quad comprehensive coverage shown; battery and drive-system mileage depends on configuration." }),
+    rule("rivian-r1-early-large-quad", ["RIVIAN"], 2022, 2024, coverage(60, 60000), null, "rivian", { models: ["R1T", "R1S"], verifiedOn: "2026-12-18", powertrainText: "Battery/drive configuration verification required", trimTest: (trim) => /\bLARGE\b/.test(trim) && /\bQUAD\b/.test(trim) && !/\b(DUAL|STANDARD|MAX)\b/.test(trim) }),
+    rule("rivian-r1-early-dual-standard", ["RIVIAN"], 2022, 2024, coverage(48, 50000), null, "rivian", { models: ["R1T", "R1S"], verifiedOn: "2026-12-18", powertrainText: "Battery/drive configuration verification required", trimTest: (trim) => /\b(DUAL|STANDARD)\b/.test(trim) && !(/\bDUAL\b/.test(trim) && /\bQUAD\b/.test(trim)) }),
+    rule("rivian-r1-early-config-required", ["RIVIAN"], 2022, 2024, null, null, "rivian", { models: ["R1T", "R1S"], verifiedOn: "2026-12-18", powertrainText: "Battery/drive configuration verification required", basicText: "Configuration required", note: "Original comprehensive coverage: 5 years / 60,000 miles for Large battery with Quad motor; 4 years / 50,000 miles for the other configurations listed by Rivian. Confirm the original battery and motor configuration." }),
+    rule("rivian-r1-2025-2027", ["RIVIAN"], 2025, 2027, coverage(48, 50000), null, "rivian", { models: ["R1T", "R1S"], verifiedOn: "2026-12-18", powertrainText: "Battery/drive configuration verification required", note: "The listed 2025–2027 R1 configurations have 4 years / 50,000 miles of comprehensive coverage. Battery and drivetrain coverage is separate and varies by configuration." }),
     rule("lucid-air", ["LUCID"], 2022, CURRENT_MODEL_YEAR, coverage(48, 50000), null, "lucid", { models: ["AIR", "GRAVITY"], evBattery: coverage(96, 100000) }),
     rule("vinfast-us", ["VINFAST"], 2023, CURRENT_MODEL_YEAR, coverage(120, 125000), null, "vinfast", { evBattery: coverage(120, null) }),
 
@@ -196,6 +209,12 @@
   };
 
   function ownershipPolicy(make, model, trim, year, source) {
+    if (make === "HYUNDAI" && year >= 2024) {
+      return { ...ownershipPolicies.HYUNDAI, text: "Most subsequent owners receive powertrain coverage only within the remainder of the 5-year/60,000-mile new-vehicle warranty. For model year 2024 and later, the original 10-year/100,000-mile powertrain coverage may remain in effect after a qualifying transfer by the original owner to a spouse not listed on the original purchase." };
+    }
+    if (make === "CHEVROLET" && (model === "CORVETTE" || model.startsWith("CORVETTE ")) && year === 2023 && (/\bZ06\b/.test(trim + " " + model) || (!trim && model === "CORVETTE"))) {
+      return { status: "special", text: "If this is a 2023 Corvette Z06, a transfer within six months of original purchase can void specified factory warranties, including bumper-to-bumper and powertrain. Verify the trim and transfer history.", url: "https://www.chevrolet.com/important-information" };
+    }
     if (make === "CHEVROLET" && model === "CORVETTE" && year >= 2023 && (trim.includes("Z06") || trim.includes("E RAY"))) {
       return {
         status: "special",
@@ -227,12 +246,14 @@
       if (!candidate.makes.map(normalize).includes(make)) return false;
       if (!Number.isInteger(year) || year < candidate.from || year > candidate.to) return false;
       if (candidate.models && !candidate.models.map(normalize).includes(model)) return false;
+      if (candidate.id === "ram-extension-2026" && /\b(ELECTRIC|BEV|EV|REV)\b/.test(normalize(input && input.fuelType) + " " + trim) && !/\bHYBRID\b/.test(normalize(input && input.fuelType))) return false;
+      if (candidate.trimTest && !candidate.trimTest(trim, year)) return false;
       if (candidate.trimPatterns && !candidate.trimPatterns.some((pattern) => trim.includes(normalize(pattern)))) return false;
       return true;
     });
 
     matches.sort((a, b) => {
-      const trimSpecificity = Number(Boolean(b.trimPatterns)) - Number(Boolean(a.trimPatterns));
+      const trimSpecificity = Number(Boolean(b.trimPatterns || b.trimTest)) - Number(Boolean(a.trimPatterns || a.trimTest));
       if (trimSpecificity) return trimSpecificity;
       const modelSpecificity = Number(Boolean(b.models)) - Number(Boolean(a.models));
       if (modelSpecificity) return modelSpecificity;
@@ -253,27 +274,29 @@
     }
 
     const source = sources[selected.sourceId];
-    const ownership = ownershipPolicy(make, model, trim, year, source);
+    const ownership = selected.id === "ram-extension-2026" ? { status: "reduced", text: "The 10-year extension does not transfer. Subsequent owners generally keep only the remaining standard 5-year/60,000-mile powertrain terms (5 years/100,000 miles for qualifying diesel engines).", url: source.url } : selected.sourceId === "mitsubishiTurbo" ? { status: "verify", text: "Verify remaining coverage using the 2012 turbo model warranty booklet, not the brand-wide warranty terms.", url: source.url } : ownershipPolicy(make, model, trim, year, source);
     const evText = formatCoverage(selected.evBattery);
+    const audited = selected.verifiedOn !== VERIFIED_ON;
+    const note = selected.note || (audited ? "Original U.S. new-vehicle limited warranty terms." : "Typical U.S. factory terms for this make/model year. Verify the exact trim, powertrain and applicable manufacturer booklet before quoting.");
     return {
-      status: "verified",
+      status: selected.basicText ? "configuration_required" : audited ? "verified" : "reference",
       ruleId: selected.id,
-      basic: formatCoverage(selected.basic),
+      basic: selected.basicText || formatCoverage(selected.basic),
       powertrain: selected.powertrainText || formatCoverage(selected.powertrain) || evText || "Not applicable",
       powertrainLabel: selected.powertrain ? "Powertrain" : "EV Battery / Drive Unit",
       evBattery: evText,
-      note: selected.note || "Original U.S. new-vehicle limited warranty terms.",
+      note: !audited && selected.note && !selected.basicText ? `${note} Verify the exact configuration in the applicable manufacturer booklet before quoting.` : note,
       source: source ? source.title : "OEM warranty documentation",
       sourceUrl: source ? source.url : null,
       secondOwner: ownership.text,
       secondOwnerStatus: ownership.status,
       secondOwnerSourceUrl: ownership.url || (source ? source.url : null),
-      verifiedOn: selected.verifiedOn
+      verifiedOn: audited ? selected.verifiedOn : null
     };
   }
 
   window.__MRC_WARRANTY_DB__ = Object.freeze({
-    version: "2026.11.17-audit-3",
+    version: "2026.12.18-audit-4",
     region: "United States",
     modelYearStart: 2012,
     modelYearEnd: CURRENT_MODEL_YEAR,
